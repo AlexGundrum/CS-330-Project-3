@@ -1,0 +1,28 @@
+@model Fall2025_Project3_ajgundrum.Models.ActorMovie
+@inject Fall2025_Project3_ajgundrum.Data.ApplicationDbContext _context
+
+@{
+    ViewData["Title"] = "Delete Relationship";
+    var actor = await _context.Actors.FindAsync(Model.ActorId);
+    var movie = await _context.Movies.FindAsync(Model.MovieId);
+}
+
+<h2>Delete Actor-Movie Relationship</h2>
+
+<h3>Are you sure you want to delete this relationship?</h3>
+
+<div>
+    <h3>Actor</h3>
+    <p><strong>Name:</strong> @(actor?.Name ?? "Unknown")</p>
+</div>
+
+<div>
+    <h3>Movie</h3>
+    <p><strong>Title:</strong> @(movie?.Title ?? "Unknown")</p>
+</div>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit">Delete Relationship</button>
+    <a asp-action="Index">Back to List</a>
+</form>

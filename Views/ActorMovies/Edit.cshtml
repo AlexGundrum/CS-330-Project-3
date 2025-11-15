@@ -1,0 +1,45 @@
+@model Fall2025_Project3_ajgundrum.Models.ActorMovieCreateEditViewModel
+
+@{
+    ViewData["Title"] = "Edit Relationship";
+}
+
+<h2>Edit Actor-Movie Relationship</h2>
+
+<form asp-action="Edit">
+    <div asp-validation-summary="ModelOnly"></div>
+    <input type="hidden" asp-for="ActorMovie.Id" />
+    
+    <div>
+        <label asp-for="ActorMovie.ActorId">Actor</label>
+        <select asp-for="ActorMovie.ActorId">
+            <option value="">Select an Actor</option>
+            @foreach (var actor in Model.Actors)
+            {
+                <option value="@actor.Id">@actor.Name</option>
+            }
+        </select>
+        <span asp-validation-for="ActorMovie.ActorId"></span>
+    </div>
+    
+    <div>
+        <label asp-for="ActorMovie.MovieId">Movie</label>
+        <select asp-for="ActorMovie.MovieId">
+            <option value="">Select a Movie</option>
+            @foreach (var movie in Model.Movies)
+            {
+                <option value="@movie.Id">@movie.Title</option>
+            }
+        </select>
+        <span asp-validation-for="ActorMovie.MovieId"></span>
+    </div>
+    
+    <div>
+        <button type="submit">Save Changes</button>
+        <a asp-action="Index">Back to List</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

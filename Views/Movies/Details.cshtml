@@ -1,0 +1,59 @@
+@model Fall2025_Project3_ajgundrum.Models.MovieDetailsViewModel
+
+@{
+    ViewData["Title"] = "Movie Details";
+}
+
+<h2>@Model.Movie.Title</h2>
+
+<p><strong>Genre:</strong> @Model.Movie.Genre</p>
+<p><strong>Year:</strong> @Model.Movie.Year</p>
+<p><strong>IMDB:</strong> <a href="@Model.Movie.ImdbLink" target="_blank">View on IMDB</a></p>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Movie.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</p>
+
+<h3>Actors in this Movie</h3>
+@if (Model.Actors.Any())
+{
+    <ul>
+        @foreach (var actor in Model.Actors)
+        {
+            <li>@actor.Name - <a href="@actor.ImdbLink" target="_blank">IMDB</a></li>
+        }
+    </ul>
+}
+else
+{
+    <p>No actors associated with this movie.</p>
+}
+
+<h3>AI-Generated Reviews & Sentiment Analysis</h3>
+<p><strong>Average Sentiment:</strong> @Model.AverageSentiment</p>
+
+@if (Model.Reviews.Any())
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Review</th>
+                <th>Sentiment</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var review in Model.Reviews)
+            {
+                <tr>
+                    <td>@review.Review</td>
+                    <td>@review.Sentiment</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No reviews available.</p>
+}

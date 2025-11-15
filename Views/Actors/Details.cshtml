@@ -1,0 +1,59 @@
+@model Fall2025_Project3_ajgundrum.Models.ActorDetailsViewModel
+
+@{
+    ViewData["Title"] = "Actor Details";
+}
+
+<h2>@Model.Actor.Name</h2>
+
+<p><strong>Gender:</strong> @Model.Actor.Gender</p>
+<p><strong>Age:</strong> @Model.Actor.Age</p>
+<p><strong>IMDB:</strong> <a href="@Model.Actor.ImdbLink" target="_blank">View on IMDB</a></p>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Actor.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</p>
+
+<h3>Movies featuring this Actor</h3>
+@if (Model.Movies.Any())
+{
+    <ul>
+        @foreach (var movie in Model.Movies)
+        {
+            <li>@movie.Title (@movie.Year) - <a href="@movie.ImdbLink" target="_blank">IMDB</a></li>
+        }
+    </ul>
+}
+else
+{
+    <p>No movies associated with this actor.</p>
+}
+
+<h3>AI-Generated Tweets & Sentiment Analysis</h3>
+<p><strong>Average Sentiment:</strong> @Model.AverageSentiment</p>
+
+@if (Model.Tweets.Any())
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Tweet</th>
+                <th>Sentiment</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var tweet in Model.Tweets)
+            {
+                <tr>
+                    <td>@tweet.Tweet</td>
+                    <td>@tweet.Sentiment</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No tweets available.</p>
+}

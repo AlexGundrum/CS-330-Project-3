@@ -1,0 +1,50 @@
+@model Fall2025_Project3_ajgundrum.Models.Movie
+
+@{
+    ViewData["Title"] = "Edit Movie";
+}
+
+<h2>Edit Movie</h2>
+
+<form asp-action="Edit" enctype="multipart/form-data">
+    <div asp-validation-summary="All" style="color: red;"></div>
+    <input type="hidden" asp-for="Id" />
+    
+    <div>
+        <label asp-for="Title">Title</label>
+        <input asp-for="Title" />
+        <span asp-validation-for="Title"></span>
+    </div>
+    
+    <div>
+        <label asp-for="ImdbLink">IMDB Link</label>
+        <input asp-for="ImdbLink" />
+        <span asp-validation-for="ImdbLink"></span>
+    </div>
+    
+    <div>
+        <label asp-for="Genre">Genre</label>
+        <input asp-for="Genre" />
+        <span asp-validation-for="Genre"></span>
+    </div>
+    
+    <div>
+        <label asp-for="Year">Year</label>
+        <input asp-for="Year" type="number" />
+        <span asp-validation-for="Year"></span>
+    </div>
+    
+    <div>
+        <label for="posterFile">Movie Poster (optional - leave blank to keep current)</label>
+        <input type="file" id="posterFile" name="posterFile" accept="image/*" data-val="false" />
+    </div>
+    
+    <div>
+        <button type="submit">Save Changes</button>
+        <a asp-action="Index">Back to List</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

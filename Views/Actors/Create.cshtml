@@ -1,0 +1,55 @@
+@model Fall2025_Project3_ajgundrum.Models.Actor
+
+@{
+    ViewData["Title"] = "Create Actor";
+}
+
+<h2>Create New Actor</h2>
+
+<form asp-action="Create" enctype="multipart/form-data">
+    <div asp-validation-summary="All" style="color: red;"></div>
+    
+    <div>
+        <label asp-for="Name">Name</label>
+        <input asp-for="Name" />
+        <span asp-validation-for="Name"></span>
+    </div>
+    
+    <div>
+        <label asp-for="Gender">Gender</label>
+        <select asp-for="Gender">
+            <option value="">Select Gender</option>
+            <option value="Male">Male</option>
+            <option value="Female">Female</option>
+            <option value="Non-binary">Non-binary</option>
+            <option value="Other">Other</option>
+        </select>
+        <span asp-validation-for="Gender"></span>
+    </div>
+    
+    <div>
+        <label asp-for="Age">Age</label>
+        <input asp-for="Age" type="number" />
+        <span asp-validation-for="Age"></span>
+    </div>
+    
+    <div>
+        <label asp-for="ImdbLink">IMDB Link</label>
+        <input asp-for="ImdbLink" />
+        <span asp-validation-for="ImdbLink"></span>
+    </div>
+    
+    <div>
+        <label for="photoFile">Actor Photo (optional)</label>
+        <input type="file" id="photoFile" name="photoFile" accept="image/*" data-val="false" />
+    </div>
+    
+    <div>
+        <button type="submit">Create Actor</button>
+        <a asp-action="Index">Back to List</a>
+    </div>
+</form>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

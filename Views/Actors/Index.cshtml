@@ -1,0 +1,44 @@
+@model IEnumerable<Fall2025_Project3_ajgundrum.Models.Actor>
+
+@{
+    ViewData["Title"] = "Actors";
+}
+
+<h2>Actors</h2>
+<p><a asp-action="Create">Add New Actor</a></p>
+
+@if (Model.Any())
+{
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Gender</th>
+                <th>Age</th>
+                <th>IMDB Link</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.Name)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Gender)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Age)</td>
+                    <td><a href="@item.ImdbLink" target="_blank">IMDB</a></td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.Id">Details</a> |
+                        <a asp-action="Edit" asp-route-id="@item.Id">Edit</a> |
+                        <a asp-action="Delete" asp-route-id="@item.Id">Delete</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <p>No actors found.</p>
+    <p><a asp-action="Create">Add New Actor</a></p>
+}

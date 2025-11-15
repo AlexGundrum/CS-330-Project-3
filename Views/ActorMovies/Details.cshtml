@@ -1,0 +1,31 @@
+@model Fall2025_Project3_ajgundrum.Models.ActorMovie
+@inject Fall2025_Project3_ajgundrum.Data.ApplicationDbContext _context
+
+@{
+    ViewData["Title"] = "Relationship Details";
+    var actor = await _context.Actors.FindAsync(Model.ActorId);
+    var movie = await _context.Movies.FindAsync(Model.MovieId);
+}
+
+<h2>Relationship Details</h2>
+
+<div>
+    <h3>Actor</h3>
+    <p><strong>Name:</strong> @(actor?.Name ?? "Unknown")</p>
+    <p><strong>Gender:</strong> @(actor?.Gender ?? "Unknown")</p>
+    <p><strong>Age:</strong> @(actor?.Age ?? 0)</p>
+    <p><strong>IMDB:</strong> <a href="@(actor?.ImdbLink ?? "#")" target="_blank">View on IMDB</a></p>
+</div>
+
+<div>
+    <h3>Movie</h3>
+    <p><strong>Title:</strong> @(movie?.Title ?? "Unknown")</p>
+    <p><strong>Genre:</strong> @(movie?.Genre ?? "Unknown")</p>
+    <p><strong>Year:</strong> @(movie?.Year ?? 0)</p>
+    <p><strong>IMDB:</strong> <a href="@(movie?.ImdbLink ?? "#")" target="_blank">View on IMDB</a></p>
+</div>
+
+<p>
+    <a asp-action="Edit" asp-route-id="@Model.Id">Edit</a> |
+    <a asp-action="Index">Back to List</a>
+</p>
